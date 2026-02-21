@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="06458ad2211a4065ad16cb06b2d0eb71" Name="Diagram1">
+        <EntityTypeShape EntityType="MarjaStyleShopModel.tbl_AllProducts" Width="1.5" PointX="3" PointY="0.875" />
+        <EntityTypeShape EntityType="MarjaStyleShopModel.tbl_ProductCategory" Width="1.5" PointX="0.75" PointY="1.25" />
+        <EntityTypeShape EntityType="MarjaStyleShopModel.View_MenProducts" Width="1.5" PointX="0.75" PointY="4.75" />
+        <EntityTypeShape EntityType="MarjaStyleShopModel.View_WomenProducts" Width="1.5" PointX="2.75" PointY="4.75" />
+        <AssociationConnector Association="MarjaStyleShopModel.FK_tbl_AllProducts_tbl_ProductCategory" />
+        <EntityTypeShape EntityType="MarjaStyleShopModel.tbl_Shipping" Width="1.5" PointX="5.375" PointY="0.75" />
+        <EntityTypeShape EntityType="MarjaStyleShopModel.tbl_PayStatuse" Width="1.5" PointX="7.375" PointY="6.75" />
+        <EntityTypeShape EntityType="MarjaStyleShopModel.View_InvocePrice" Width="1.5" PointX="3.375" PointY="7.75" />
+        <EntityTypeShape EntityType="MarjaStyleShopModel.tbl_Invoice" Width="1.5" PointX="7.625" PointY="1.75" />
+        <AssociationConnector Association="MarjaStyleShopModel.FK_tbl_Invoice_tbl_AllProducts" />
+        <EntityTypeShape EntityType="MarjaStyleShopModel.tbl_Customers" Width="1.5" PointX="5.375" PointY="10" />
+        <AssociationConnector Association="MarjaStyleShopModel.FK_tbl_Invoice_tbl_Customers" />
+        <EntityTypeShape EntityType="MarjaStyleShopModel.tbl_LanguageContent" Width="1.5" PointX="9.375" PointY="8.5" />
+        <EntityTypeShape EntityType="MarjaStyleShopModel.tbl_LatestMenContent" Width="1.5" PointX="11.625" PointY="7" />
+        <EntityTypeShape EntityType="MarjaStyleShopModel.tbl_MainBannerContents" Width="1.5" PointX="11.625" PointY="9.75" />
+        <AssociationConnector Association="MarjaStyleShopModel.FK_tbl_LatestMenContent_tbl_LanguageContent" />
+        <AssociationConnector Association="MarjaStyleShopModel.FK_tbl_MainBannerContents_tbl_LanguageContent" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,60 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>CallBackAsync</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.7/dist/sweetalert2.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <section>
+        <div class="container">
+            <div>
+                <p>PayStatuse: @ViewBag.PayStatuse</p>
+                <br />
+                <br />
+                <p>VarifyStatuse: @ViewBag.VarifyStatuse</p>
+            </div>
+        </div>
+
+    </section>
+    <section>
+        <div class="container">
+            <a href="/Home/Index">
+                بازگشت به فروشگاه
+            </a>
+        </div>
+    </section>
+    
+    <script>
+        $(document).ready(function () {
+
+            if (@ViewBag.PayStatuse == 1) {
+                if (@ViewBag.VarifyCode == 1) {
+                    Swal.fire({
+                        text: "پرداخت با موفقیت انجام شد و به آدرس شما ارسال خواهد شد",
+                        icon: "success"
+                    });
+                    //alert("پرداخت با موفقیت انجام شد و به آدرس شما ارسال خواهد شد")
+                }
+               
+            }
+            else {
+                Swal.fire({
+                    text: "پرداخت انجام نشده است",
+                    icon: "error"
+                });
+                //alert("پرداخت انجام نشده است");
+            }
+        })
+    </script>
+
+</body>
+</html>

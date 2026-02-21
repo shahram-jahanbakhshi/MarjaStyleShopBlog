@@ -1,0 +1,44 @@
+﻿
+@{
+    Layout = null;
+
+    var loginOutput = Model;
+    HttpCookie cookieObject = Request.Cookies["LoginStatuse"];
+    if (cookieObject == null)
+    {
+        Response.Redirect("~/Home/Index");
+    }
+    else
+    {
+        var cookiValue = cookieObject["ValidPassword"];
+        switch (cookiValue)
+        {
+            case "2":
+                Response.Redirect("~/Home/login");
+                break;
+
+            case "1":
+                Response.Redirect("~/Home/receipt");
+                break;
+
+            case "0":
+                Response.Redirect("~/Home/receipt");
+                break;
+
+        }
+    }
+
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>checklogin</title>
+</head>
+<body>
+    <div>
+    </div>
+</body>
+</html>

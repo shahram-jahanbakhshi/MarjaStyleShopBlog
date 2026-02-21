@@ -1,0 +1,644 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="MarjaStyleShopModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="tbl_AllProducts">
+          <Key>
+            <PropertyRef Name="pkID" />
+          </Key>
+          <Property Name="pkID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Price" Type="nchar" MaxLength="10" Nullable="false" />
+          <Property Name="Image" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="fkCategory" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_Customers">
+          <Key>
+            <PropertyRef Name="pkID" />
+          </Key>
+          <Property Name="pkID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="customerPhone" Type="nvarchar" MaxLength="11" Nullable="false" />
+          <Property Name="customerPassword" Type="nvarchar" MaxLength="50" />
+          <Property Name="customerName" Type="nvarchar" MaxLength="20" />
+          <Property Name="customerFamily" Type="nvarchar" MaxLength="20" />
+          <Property Name="customerPostalcode" Type="nvarchar" MaxLength="10" />
+          <Property Name="custumerAdress" Type="nvarchar" MaxLength="300" />
+          <Property Name="varifyCode" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_Invoice">
+          <Key>
+            <PropertyRef Name="pkID" />
+          </Key>
+          <Property Name="pkID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="invoiceNumber" Type="int" Nullable="false" />
+          <Property Name="fkCustomer" Type="int" Nullable="false" />
+          <Property Name="fkProduct" Type="int" Nullable="false" />
+          <Property Name="countProduct" Type="int" Nullable="false" />
+          <Property Name="varifyStatuse" Type="nvarchar" MaxLength="50" />
+          <Property Name="varifyCode" Type="int" />
+          <Property Name="transID" Type="nvarchar" MaxLength="50" />
+          <Property Name="cardNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="tracking_number" Type="nvarchar" MaxLength="50" />
+          <Property Name="bank" Type="nvarchar" MaxLength="50" />
+          <Property Name="payStatuse" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_LanguageContent">
+          <Key>
+            <PropertyRef Name="pkID" />
+          </Key>
+          <Property Name="pkID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="language" Type="nchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_LatestMenContent">
+          <Key>
+            <PropertyRef Name="pkID" />
+          </Key>
+          <Property Name="pkID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="tagId" Type="nvarchar" MaxLength="50" />
+          <Property Name="tagValue" Type="nvarchar" MaxLength="50" />
+          <Property Name="fkLang" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_MainBannerContents">
+          <Key>
+            <PropertyRef Name="pkID" />
+          </Key>
+          <Property Name="pkID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="tagId" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="tagValue" Type="nvarchar" MaxLength="50" />
+          <Property Name="fkLang" Type="int" />
+        </EntityType>
+        <EntityType Name="tbl_PayStatuse">
+          <Key>
+            <PropertyRef Name="pkID" />
+          </Key>
+          <Property Name="pkID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="statuse" Type="nchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_ProductCategory">
+          <Key>
+            <PropertyRef Name="pkID" />
+          </Key>
+          <Property Name="pkID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ProductCategory" Type="nvarchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_Shipping">
+          <Key>
+            <PropertyRef Name="pkID" />
+          </Key>
+          <Property Name="pkID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="deliveryLocation" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="deliveryPrice" Type="nchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view '14545_MarjaStyleShop.dbo.View_InvocePrice' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="View_InvocePrice">
+          <Key>
+            <PropertyRef Name="pkID" />
+            <PropertyRef Name="invoiceNumber" />
+            <PropertyRef Name="fkProduct" />
+            <PropertyRef Name="countProduct" />
+            <PropertyRef Name="Price" />
+          </Key>
+          <Property Name="pkID" Type="int" Nullable="false" />
+          <Property Name="invoiceNumber" Type="int" Nullable="false" />
+          <Property Name="fkProduct" Type="int" Nullable="false" />
+          <Property Name="countProduct" Type="int" Nullable="false" />
+          <Property Name="Price" Type="nchar" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view '14545_MarjaStyleShop.dbo.View_MenProducts' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="View_MenProducts">
+          <Key>
+            <PropertyRef Name="pkID" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="Price" />
+            <PropertyRef Name="Image" />
+          </Key>
+          <Property Name="pkID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Price" Type="nchar" MaxLength="10" Nullable="false" />
+          <Property Name="Image" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view '14545_MarjaStyleShop.dbo.View_WomenProducts' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="View_WomenProducts">
+          <Key>
+            <PropertyRef Name="pkID" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="Price" />
+            <PropertyRef Name="Image" />
+          </Key>
+          <Property Name="pkID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Price" Type="nchar" MaxLength="10" Nullable="false" />
+          <Property Name="Image" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_tbl_AllProducts_tbl_ProductCategory">
+          <End Role="tbl_ProductCategory" Type="Self.tbl_ProductCategory" Multiplicity="1" />
+          <End Role="tbl_AllProducts" Type="Self.tbl_AllProducts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_ProductCategory">
+              <PropertyRef Name="pkID" />
+            </Principal>
+            <Dependent Role="tbl_AllProducts">
+              <PropertyRef Name="fkCategory" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbl_Invoice_tbl_AllProducts">
+          <End Role="tbl_AllProducts" Type="Self.tbl_AllProducts" Multiplicity="1" />
+          <End Role="tbl_Invoice" Type="Self.tbl_Invoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_AllProducts">
+              <PropertyRef Name="pkID" />
+            </Principal>
+            <Dependent Role="tbl_Invoice">
+              <PropertyRef Name="fkProduct" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbl_Invoice_tbl_Customers">
+          <End Role="tbl_Customers" Type="Self.tbl_Customers" Multiplicity="1" />
+          <End Role="tbl_Invoice" Type="Self.tbl_Invoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_Customers">
+              <PropertyRef Name="pkID" />
+            </Principal>
+            <Dependent Role="tbl_Invoice">
+              <PropertyRef Name="fkCustomer" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbl_LatestMenContent_tbl_LanguageContent">
+          <End Role="tbl_LanguageContent" Type="Self.tbl_LanguageContent" Multiplicity="0..1" />
+          <End Role="tbl_LatestMenContent" Type="Self.tbl_LatestMenContent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_LanguageContent">
+              <PropertyRef Name="pkID" />
+            </Principal>
+            <Dependent Role="tbl_LatestMenContent">
+              <PropertyRef Name="fkLang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbl_MainBannerContents_tbl_LanguageContent">
+          <End Role="tbl_LanguageContent" Type="Self.tbl_LanguageContent" Multiplicity="0..1" />
+          <End Role="tbl_MainBannerContents" Type="Self.tbl_MainBannerContents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_LanguageContent">
+              <PropertyRef Name="pkID" />
+            </Principal>
+            <Dependent Role="tbl_MainBannerContents">
+              <PropertyRef Name="fkLang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="MarjaStyleShopModelStoreContainer">
+          <EntitySet Name="tbl_AllProducts" EntityType="Self.tbl_AllProducts" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_Customers" EntityType="Self.tbl_Customers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_Invoice" EntityType="Self.tbl_Invoice" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_LanguageContent" EntityType="Self.tbl_LanguageContent" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_LatestMenContent" EntityType="Self.tbl_LatestMenContent" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_MainBannerContents" EntityType="Self.tbl_MainBannerContents" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_PayStatuse" EntityType="Self.tbl_PayStatuse" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_ProductCategory" EntityType="Self.tbl_ProductCategory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_Shipping" EntityType="Self.tbl_Shipping" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="View_InvocePrice" EntityType="Self.View_InvocePrice" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [View_InvocePrice].[pkID] AS [pkID], 
+    [View_InvocePrice].[invoiceNumber] AS [invoiceNumber], 
+    [View_InvocePrice].[fkProduct] AS [fkProduct], 
+    [View_InvocePrice].[countProduct] AS [countProduct], 
+    [View_InvocePrice].[Price] AS [Price]
+    FROM [dbo].[View_InvocePrice] AS [View_InvocePrice]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="View_MenProducts" EntityType="Self.View_MenProducts" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [View_MenProducts].[pkID] AS [pkID], 
+    [View_MenProducts].[Name] AS [Name], 
+    [View_MenProducts].[Price] AS [Price], 
+    [View_MenProducts].[Image] AS [Image]
+    FROM [dbo].[View_MenProducts] AS [View_MenProducts]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="View_WomenProducts" EntityType="Self.View_WomenProducts" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [View_WomenProducts].[pkID] AS [pkID], 
+    [View_WomenProducts].[Name] AS [Name], 
+    [View_WomenProducts].[Price] AS [Price], 
+    [View_WomenProducts].[Image] AS [Image]
+    FROM [dbo].[View_WomenProducts] AS [View_WomenProducts]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK_tbl_AllProducts_tbl_ProductCategory" Association="Self.FK_tbl_AllProducts_tbl_ProductCategory">
+            <End Role="tbl_ProductCategory" EntitySet="tbl_ProductCategory" />
+            <End Role="tbl_AllProducts" EntitySet="tbl_AllProducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbl_Invoice_tbl_AllProducts" Association="Self.FK_tbl_Invoice_tbl_AllProducts">
+            <End Role="tbl_AllProducts" EntitySet="tbl_AllProducts" />
+            <End Role="tbl_Invoice" EntitySet="tbl_Invoice" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbl_Invoice_tbl_Customers" Association="Self.FK_tbl_Invoice_tbl_Customers">
+            <End Role="tbl_Customers" EntitySet="tbl_Customers" />
+            <End Role="tbl_Invoice" EntitySet="tbl_Invoice" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbl_LatestMenContent_tbl_LanguageContent" Association="Self.FK_tbl_LatestMenContent_tbl_LanguageContent">
+            <End Role="tbl_LanguageContent" EntitySet="tbl_LanguageContent" />
+            <End Role="tbl_LatestMenContent" EntitySet="tbl_LatestMenContent" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbl_MainBannerContents_tbl_LanguageContent" Association="Self.FK_tbl_MainBannerContents_tbl_LanguageContent">
+            <End Role="tbl_LanguageContent" EntitySet="tbl_LanguageContent" />
+            <End Role="tbl_MainBannerContents" EntitySet="tbl_MainBannerContents" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="MarjaStyleShopModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="tbl_AllProducts" EntityType="MarjaStyleShopModel.tbl_AllProducts" />
+          <EntitySet Name="tbl_ProductCategory" EntityType="MarjaStyleShopModel.tbl_ProductCategory" />
+          <EntitySet Name="View_MenProducts" EntityType="MarjaStyleShopModel.View_MenProducts" />
+          <EntitySet Name="View_WomenProducts" EntityType="MarjaStyleShopModel.View_WomenProducts" />
+          <AssociationSet Name="FK_tbl_AllProducts_tbl_ProductCategory" Association="MarjaStyleShopModel.FK_tbl_AllProducts_tbl_ProductCategory">
+            <End Role="tbl_ProductCategory" EntitySet="tbl_ProductCategory" />
+            <End Role="tbl_AllProducts" EntitySet="tbl_AllProducts" />
+          </AssociationSet>
+          <EntitySet Name="tbl_Shipping" EntityType="MarjaStyleShopModel.tbl_Shipping" />
+          <EntitySet Name="tbl_PayStatuse" EntityType="MarjaStyleShopModel.tbl_PayStatuse" />
+          <EntitySet Name="View_InvocePrice" EntityType="MarjaStyleShopModel.View_InvocePrice" />
+          <EntitySet Name="tbl_Invoice" EntityType="MarjaStyleShopModel.tbl_Invoice" />
+          <AssociationSet Name="FK_tbl_Invoice_tbl_AllProducts" Association="MarjaStyleShopModel.FK_tbl_Invoice_tbl_AllProducts">
+            <End Role="tbl_AllProducts" EntitySet="tbl_AllProducts" />
+            <End Role="tbl_Invoice" EntitySet="tbl_Invoice" />
+          </AssociationSet>
+          <EntitySet Name="tbl_Customers" EntityType="MarjaStyleShopModel.tbl_Customers" />
+          <AssociationSet Name="FK_tbl_Invoice_tbl_Customers" Association="MarjaStyleShopModel.FK_tbl_Invoice_tbl_Customers">
+            <End Role="tbl_Customers" EntitySet="tbl_Customers" />
+            <End Role="tbl_Invoice" EntitySet="tbl_Invoice" />
+          </AssociationSet>
+          <EntitySet Name="tbl_LanguageContent" EntityType="MarjaStyleShopModel.tbl_LanguageContent" />
+          <EntitySet Name="tbl_LatestMenContent" EntityType="MarjaStyleShopModel.tbl_LatestMenContent" />
+          <EntitySet Name="tbl_MainBannerContents" EntityType="MarjaStyleShopModel.tbl_MainBannerContents" />
+          <AssociationSet Name="FK_tbl_LatestMenContent_tbl_LanguageContent" Association="MarjaStyleShopModel.FK_tbl_LatestMenContent_tbl_LanguageContent">
+            <End Role="tbl_LanguageContent" EntitySet="tbl_LanguageContent" />
+            <End Role="tbl_LatestMenContent" EntitySet="tbl_LatestMenContent" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbl_MainBannerContents_tbl_LanguageContent" Association="MarjaStyleShopModel.FK_tbl_MainBannerContents_tbl_LanguageContent">
+            <End Role="tbl_LanguageContent" EntitySet="tbl_LanguageContent" />
+            <End Role="tbl_MainBannerContents" EntitySet="tbl_MainBannerContents" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="tbl_AllProducts">
+          <Key>
+            <PropertyRef Name="pkID" />
+          </Key>
+          <Property Name="pkID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Price" Type="String" Nullable="false" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="Image" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="fkCategory" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="tbl_ProductCategory" Relationship="MarjaStyleShopModel.FK_tbl_AllProducts_tbl_ProductCategory" FromRole="tbl_AllProducts" ToRole="tbl_ProductCategory" />
+          <NavigationProperty Name="tbl_Invoice" Relationship="MarjaStyleShopModel.FK_tbl_Invoice_tbl_AllProducts" FromRole="tbl_AllProducts" ToRole="tbl_Invoice" />
+        </EntityType>
+        <EntityType Name="tbl_ProductCategory">
+          <Key>
+            <PropertyRef Name="pkID" />
+          </Key>
+          <Property Name="pkID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProductCategory" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="tbl_AllProducts" Relationship="MarjaStyleShopModel.FK_tbl_AllProducts_tbl_ProductCategory" FromRole="tbl_ProductCategory" ToRole="tbl_AllProducts" />
+        </EntityType>
+        <EntityType Name="View_MenProducts">
+          <Key>
+            <PropertyRef Name="pkID" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="Price" />
+            <PropertyRef Name="Image" />
+          </Key>
+          <Property Name="pkID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Price" Type="String" Nullable="false" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="Image" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="View_WomenProducts">
+          <Key>
+            <PropertyRef Name="pkID" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="Price" />
+            <PropertyRef Name="Image" />
+          </Key>
+          <Property Name="pkID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Price" Type="String" Nullable="false" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="Image" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK_tbl_AllProducts_tbl_ProductCategory">
+          <End Type="MarjaStyleShopModel.tbl_ProductCategory" Role="tbl_ProductCategory" Multiplicity="1" />
+          <End Type="MarjaStyleShopModel.tbl_AllProducts" Role="tbl_AllProducts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_ProductCategory">
+              <PropertyRef Name="pkID" />
+            </Principal>
+            <Dependent Role="tbl_AllProducts">
+              <PropertyRef Name="fkCategory" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="tbl_Shipping">
+          <Key>
+            <PropertyRef Name="pkID" />
+          </Key>
+          <Property Name="pkID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="deliveryLocation" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="deliveryPrice" Type="String" Nullable="false" MaxLength="10" FixedLength="true" Unicode="true" />
+        </EntityType>
+        <EntityType Name="tbl_PayStatuse">
+          <Key>
+            <PropertyRef Name="pkID" />
+          </Key>
+          <Property Name="pkID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="statuse" Type="String" Nullable="false" MaxLength="10" FixedLength="true" Unicode="true" />
+          </EntityType>
+        <EntityType Name="View_InvocePrice">
+          <Key>
+            <PropertyRef Name="pkID" />
+            <PropertyRef Name="invoiceNumber" />
+            <PropertyRef Name="fkProduct" />
+            <PropertyRef Name="countProduct" />
+            <PropertyRef Name="Price" />
+          </Key>
+          <Property Name="pkID" Type="Int32" Nullable="false" />
+          <Property Name="invoiceNumber" Type="Int32" Nullable="false" />
+          <Property Name="fkProduct" Type="Int32" Nullable="false" />
+          <Property Name="countProduct" Type="Int32" Nullable="false" />
+          <Property Name="Price" Type="String" Nullable="false" MaxLength="10" FixedLength="true" Unicode="true" />
+        </EntityType>
+        <EntityType Name="tbl_Invoice">
+          <Key>
+            <PropertyRef Name="pkID" />
+          </Key>
+          <Property Name="pkID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="invoiceNumber" Type="Int32" Nullable="false" />
+          <Property Name="fkCustomer" Type="Int32" Nullable="false" />
+          <Property Name="fkProduct" Type="Int32" Nullable="false" />
+          <Property Name="countProduct" Type="Int32" Nullable="false" />
+          <Property Name="varifyStatuse" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="varifyCode" Type="Int32" />
+          <Property Name="transID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="cardNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="tracking_number" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="bank" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="payStatuse" Type="Int32" />
+          <NavigationProperty Name="tbl_AllProducts" Relationship="MarjaStyleShopModel.FK_tbl_Invoice_tbl_AllProducts" FromRole="tbl_Invoice" ToRole="tbl_AllProducts" />
+          <NavigationProperty Name="tbl_Customers" Relationship="MarjaStyleShopModel.FK_tbl_Invoice_tbl_Customers" FromRole="tbl_Invoice" ToRole="tbl_Customers" />
+        </EntityType>
+        <Association Name="FK_tbl_Invoice_tbl_AllProducts">
+          <End Type="MarjaStyleShopModel.tbl_AllProducts" Role="tbl_AllProducts" Multiplicity="1" />
+          <End Type="MarjaStyleShopModel.tbl_Invoice" Role="tbl_Invoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_AllProducts">
+              <PropertyRef Name="pkID" />
+            </Principal>
+            <Dependent Role="tbl_Invoice">
+              <PropertyRef Name="fkProduct" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="tbl_Customers">
+          <Key>
+            <PropertyRef Name="pkID" />
+          </Key>
+          <Property Name="pkID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="customerPhone" Type="String" Nullable="false" MaxLength="11" FixedLength="false" Unicode="true" />
+          <Property Name="customerPassword" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="customerName" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="customerFamily" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="customerPostalcode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="custumerAdress" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="varifyCode" Type="Int32" />
+          <NavigationProperty Name="tbl_Invoice" Relationship="MarjaStyleShopModel.FK_tbl_Invoice_tbl_Customers" FromRole="tbl_Customers" ToRole="tbl_Invoice" />
+        </EntityType>
+        <Association Name="FK_tbl_Invoice_tbl_Customers">
+          <End Type="MarjaStyleShopModel.tbl_Customers" Role="tbl_Customers" Multiplicity="1" />
+          <End Type="MarjaStyleShopModel.tbl_Invoice" Role="tbl_Invoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_Customers">
+              <PropertyRef Name="pkID" />
+            </Principal>
+            <Dependent Role="tbl_Invoice">
+              <PropertyRef Name="fkCustomer" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="tbl_LanguageContent">
+          <Key>
+            <PropertyRef Name="pkID" />
+          </Key>
+          <Property Name="pkID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="language" Type="String" Nullable="false" MaxLength="10" FixedLength="true" Unicode="true" />
+          <NavigationProperty Name="tbl_LatestMenContent" Relationship="MarjaStyleShopModel.FK_tbl_LatestMenContent_tbl_LanguageContent" FromRole="tbl_LanguageContent" ToRole="tbl_LatestMenContent" />
+          <NavigationProperty Name="tbl_MainBannerContents" Relationship="MarjaStyleShopModel.FK_tbl_MainBannerContents_tbl_LanguageContent" FromRole="tbl_LanguageContent" ToRole="tbl_MainBannerContents" />
+        </EntityType>
+        <EntityType Name="tbl_LatestMenContent">
+          <Key>
+            <PropertyRef Name="pkID" />
+          </Key>
+          <Property Name="pkID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="tagId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="tagValue" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="fkLang" Type="Int32" />
+          <NavigationProperty Name="tbl_LanguageContent" Relationship="MarjaStyleShopModel.FK_tbl_LatestMenContent_tbl_LanguageContent" FromRole="tbl_LatestMenContent" ToRole="tbl_LanguageContent" />
+        </EntityType>
+        <EntityType Name="tbl_MainBannerContents">
+          <Key>
+            <PropertyRef Name="pkID" />
+          </Key>
+          <Property Name="pkID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="tagId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="tagValue" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="fkLang" Type="Int32" />
+          <NavigationProperty Name="tbl_LanguageContent" Relationship="MarjaStyleShopModel.FK_tbl_MainBannerContents_tbl_LanguageContent" FromRole="tbl_MainBannerContents" ToRole="tbl_LanguageContent" />
+        </EntityType>
+        <Association Name="FK_tbl_LatestMenContent_tbl_LanguageContent">
+          <End Type="MarjaStyleShopModel.tbl_LanguageContent" Role="tbl_LanguageContent" Multiplicity="0..1" />
+          <End Type="MarjaStyleShopModel.tbl_LatestMenContent" Role="tbl_LatestMenContent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_LanguageContent">
+              <PropertyRef Name="pkID" />
+            </Principal>
+            <Dependent Role="tbl_LatestMenContent">
+              <PropertyRef Name="fkLang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbl_MainBannerContents_tbl_LanguageContent">
+          <End Type="MarjaStyleShopModel.tbl_LanguageContent" Role="tbl_LanguageContent" Multiplicity="0..1" />
+          <End Type="MarjaStyleShopModel.tbl_MainBannerContents" Role="tbl_MainBannerContents" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_LanguageContent">
+              <PropertyRef Name="pkID" />
+            </Principal>
+            <Dependent Role="tbl_MainBannerContents">
+              <PropertyRef Name="fkLang" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="MarjaStyleShopModelStoreContainer" CdmEntityContainer="Entities">
+          <EntitySetMapping Name="tbl_AllProducts">
+            <EntityTypeMapping TypeName="MarjaStyleShopModel.tbl_AllProducts">
+              <MappingFragment StoreEntitySet="tbl_AllProducts">
+                <ScalarProperty Name="fkCategory" ColumnName="fkCategory" />
+                <ScalarProperty Name="Image" ColumnName="Image" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="pkID" ColumnName="pkID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_ProductCategory">
+            <EntityTypeMapping TypeName="MarjaStyleShopModel.tbl_ProductCategory">
+              <MappingFragment StoreEntitySet="tbl_ProductCategory">
+                <ScalarProperty Name="ProductCategory" ColumnName="ProductCategory" />
+                <ScalarProperty Name="pkID" ColumnName="pkID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="View_MenProducts">
+            <EntityTypeMapping TypeName="MarjaStyleShopModel.View_MenProducts">
+              <MappingFragment StoreEntitySet="View_MenProducts">
+                <ScalarProperty Name="Image" ColumnName="Image" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="pkID" ColumnName="pkID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="View_WomenProducts">
+            <EntityTypeMapping TypeName="MarjaStyleShopModel.View_WomenProducts">
+              <MappingFragment StoreEntitySet="View_WomenProducts">
+                <ScalarProperty Name="Image" ColumnName="Image" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="pkID" ColumnName="pkID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_Shipping">
+            <EntityTypeMapping TypeName="MarjaStyleShopModel.tbl_Shipping">
+              <MappingFragment StoreEntitySet="tbl_Shipping">
+                <ScalarProperty Name="deliveryPrice" ColumnName="deliveryPrice" />
+                <ScalarProperty Name="deliveryLocation" ColumnName="deliveryLocation" />
+                <ScalarProperty Name="pkID" ColumnName="pkID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_PayStatuse">
+            <EntityTypeMapping TypeName="MarjaStyleShopModel.tbl_PayStatuse">
+              <MappingFragment StoreEntitySet="tbl_PayStatuse">
+                <ScalarProperty Name="statuse" ColumnName="statuse" />
+                <ScalarProperty Name="pkID" ColumnName="pkID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="View_InvocePrice">
+            <EntityTypeMapping TypeName="MarjaStyleShopModel.View_InvocePrice">
+              <MappingFragment StoreEntitySet="View_InvocePrice">
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="countProduct" ColumnName="countProduct" />
+                <ScalarProperty Name="fkProduct" ColumnName="fkProduct" />
+                <ScalarProperty Name="invoiceNumber" ColumnName="invoiceNumber" />
+                <ScalarProperty Name="pkID" ColumnName="pkID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_Invoice">
+            <EntityTypeMapping TypeName="MarjaStyleShopModel.tbl_Invoice">
+              <MappingFragment StoreEntitySet="tbl_Invoice">
+                <ScalarProperty Name="payStatuse" ColumnName="payStatuse" />
+                <ScalarProperty Name="bank" ColumnName="bank" />
+                <ScalarProperty Name="tracking_number" ColumnName="tracking_number" />
+                <ScalarProperty Name="cardNumber" ColumnName="cardNumber" />
+                <ScalarProperty Name="transID" ColumnName="transID" />
+                <ScalarProperty Name="varifyCode" ColumnName="varifyCode" />
+                <ScalarProperty Name="varifyStatuse" ColumnName="varifyStatuse" />
+                <ScalarProperty Name="countProduct" ColumnName="countProduct" />
+                <ScalarProperty Name="fkProduct" ColumnName="fkProduct" />
+                <ScalarProperty Name="fkCustomer" ColumnName="fkCustomer" />
+                <ScalarProperty Name="invoiceNumber" ColumnName="invoiceNumber" />
+                <ScalarProperty Name="pkID" ColumnName="pkID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_Customers">
+            <EntityTypeMapping TypeName="MarjaStyleShopModel.tbl_Customers">
+              <MappingFragment StoreEntitySet="tbl_Customers">
+                <ScalarProperty Name="varifyCode" ColumnName="varifyCode" />
+                <ScalarProperty Name="custumerAdress" ColumnName="custumerAdress" />
+                <ScalarProperty Name="customerPostalcode" ColumnName="customerPostalcode" />
+                <ScalarProperty Name="customerFamily" ColumnName="customerFamily" />
+                <ScalarProperty Name="customerName" ColumnName="customerName" />
+                <ScalarProperty Name="customerPassword" ColumnName="customerPassword" />
+                <ScalarProperty Name="customerPhone" ColumnName="customerPhone" />
+                <ScalarProperty Name="pkID" ColumnName="pkID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_LanguageContent">
+            <EntityTypeMapping TypeName="MarjaStyleShopModel.tbl_LanguageContent">
+              <MappingFragment StoreEntitySet="tbl_LanguageContent">
+                <ScalarProperty Name="language" ColumnName="language" />
+                <ScalarProperty Name="pkID" ColumnName="pkID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_LatestMenContent">
+            <EntityTypeMapping TypeName="MarjaStyleShopModel.tbl_LatestMenContent">
+              <MappingFragment StoreEntitySet="tbl_LatestMenContent">
+                <ScalarProperty Name="fkLang" ColumnName="fkLang" />
+                <ScalarProperty Name="tagValue" ColumnName="tagValue" />
+                <ScalarProperty Name="tagId" ColumnName="tagId" />
+                <ScalarProperty Name="pkID" ColumnName="pkID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_MainBannerContents">
+            <EntityTypeMapping TypeName="MarjaStyleShopModel.tbl_MainBannerContents">
+              <MappingFragment StoreEntitySet="tbl_MainBannerContents">
+                <ScalarProperty Name="fkLang" ColumnName="fkLang" />
+                <ScalarProperty Name="tagValue" ColumnName="tagValue" />
+                <ScalarProperty Name="tagId" ColumnName="tagId" />
+                <ScalarProperty Name="pkID" ColumnName="pkID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
